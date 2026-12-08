@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MotionLab · Biblioteca de Motions em Remotion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="marca/favicon.png">
+<style>
+:root{
+  --bg:#07060B;--surface:#12101E;--surface-2:#1A162D;--line:rgba(255,255,255,.08);
+  --ink:#F7F5FD;--muted:#9C97B5;--accent:#7C66FF;--accent-2:#E2DAFF;--ok:#2FD47A;
+  --sans:"Montserrat",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(7,6,11,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.02em}
+.brand img{height:28px;width:auto}
+.nav-r{display:flex;align-items:center;gap:12px}
+.btn-ghost{padding:9px 16px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--accent-2);transition:.2s}
+.btn-ghost:hover{background:var(--surface-2);border-color:rgba(255,255,255,.18)}
+.btn-pri{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;background:linear-gradient(135deg,#7C66FF,#5A42E8);color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 30px -10px rgba(124,102,255,.7);transition:transform .15s,box-shadow .15s}
+.btn-pri:hover{transform:translateY(-1px);box-shadow:0 14px 36px -10px rgba(124,102,255,.9)}
+
+/* Hero */
+.hero{padding:64px 0 48px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 0%,rgba(124,102,255,.18),transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(124,102,255,.14);border:1px solid rgba(124,102,255,.35);color:var(--accent-2);font-size:12px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,4.5vw,50px);line-height:1.06;letter-spacing:-.035em;font-weight:800;margin-bottom:18px}
+.hero h1 span{background:linear-gradient(90deg,#E2DAFF,#7C66FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:16px;max-width:48ch;margin-bottom:28px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-note{font-size:12px;color:var(--muted);margin-top:12px}
+
+/* Reel */
+.reel-box{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:var(--surface);padding:16px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.reel-track{display:flex;gap:14px;width:max-content;animation:reel 45s linear infinite}
+.reel-box:hover .reel-track{animation-play-state:paused}
+@keyframes reel{to{transform:translateX(-50%)}}
+.reel-card{width:170px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;position:relative;background:#000;border:1px solid var(--line);flex:none}
+.reel-card video{width:100%;height:100%;object-fit:cover;display:block}
+.reel-card span{position:absolute;bottom:8px;left:8px;font:600 11px var(--mono);background:rgba(7,6,11,.78);padding:3px 7px;border-radius:6px;border:1px solid var(--line)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0 64px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.stat b{display:block;font-size:28px;font-weight:800;color:var(--accent-2);letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* Sections */
+section{padding:56px 0}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 40px}
+.sec-head h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.sec-head p{color:var(--muted)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.step em{display:inline-block;font:700 13px var(--mono);color:var(--accent);background:rgba(124,102,255,.14);padding:4px 10px;border-radius:8px;margin-bottom:14px}
+.step h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.step p{color:var(--muted);font-size:14px}
+
+/* Showcase */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(124,102,255,.45)}
+.thumb{aspect-ratio:9/16;position:relative;background:#000}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb video{opacity:0;transition:opacity .2s}
+.card:hover .thumb video{opacity:1}
+.card-info{padding:14px}
+.card-info b{display:block;font-size:14px;margin-bottom:2px}
+.card-info span{font-size:12px;color:var(--muted)}
+
+/* Offer */
+.offer{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid rgba(124,102,255,.4);border-radius:24px;padding:48px 32px;text-align:center;max-width:720px;margin:0 auto;box-shadow:0 30px 80px -30px rgba(124,102,255,.35)}
+.offer ul{list-style:none;text-align:left;max-width:440px;margin:24px auto 32px;display:grid;gap:12px}
+.offer li{display:flex;align-items:center;gap:10px;font-size:14px}
+.offer li::before{content:"✓";color:var(--ok);font-weight:800}
+
+/* FAQ */
+.faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details p{color:var(--muted);font-size:14px;margin-top:10px}
+
+footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
+
+@media(max-width:900px){
+  .hero-grid,.steps{grid-template-columns:1fr}
+  .stats,.grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand">
+      <img src="marca/icone.png" alt="MotionLab">
+      <span>MotionLab</span>
+    </a>
+    <div class="nav-r">
+      <a href="index.html" class="btn-ghost">Já sou aluno</a>
+      <a href="https://pay.wiapy.com/gpN4YetYIm1" class="btn-pri">Liberar acesso</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">✦ Biblioteca completa · 120 motions</span>
+        <h1>Motions prontos.<br>Cole no Claude, <span>troque a marca</span>, publique.</h1>
+        <p>Acesse 120 motions profissionais feitos em Remotion com o vídeo de referência, o código-fonte completo e o prompt pronto para adaptar ao seu cliente em minutos.</p>
+        <div class="hero-ctas">
+          <a href="https://pay.wiapy.com/gpN4YetYIm1" class="btn-pri">Quero acesso à biblioteca →</a>
+          <a href="#exemplos" class="btn-ghost">Ver exemplos reais</a>
+        </div>
+        <div class="hero-note">Acesso imediato após o pagamento · Login direto com seu e-mail</div>
+      </div>
+      <div class="reel-box">
+        <div class="reel-track" id="reelTrack"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>120</b><span>Motions prontos</span></div>
+      <div class="stat"><b>+60 mil</b><span>Linhas de código TSX</span></div>
+      <div class="stat"><b>+75 min</b><span>De vídeos de referência</span></div>
+      <div class="stat"><b>100%</b><span>Editável com IA</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Como funciona na prática</h2>
+        <p>Sem precisar animar do zero no After Effects. Você escolhe a referência e a IA adapta tudo.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <em>01</em>
+          <h3>Escolha a referência</h3>
+          <p>Navegue pelos 120 motions filtrando por nicho, formato (9:16, 4:5, 1:1, 16:9) ou duração.</p>
+        </div>
+        <div class="step">
+          <em>02</em>
+          <h3>Copie prompt + código</h3>
+          <p>Com um clique você copia o código Remotion completo junto com o prompt estruturado.</p>
+        </div>
+        <div class="step">
+          <em>03</em>
+          <h3>Adapte e renderize</h3>
+          <p>Cole no Claude ou ChatGPT, informe nome, cores e textos do cliente e exporte em alta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exemplos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Exemplos reais da biblioteca</h2>
+        <p>Passe o mouse sobre qualquer card para assistir ao motion em movimento.</p>
+      </div>
+      <div class="grid" id="showcaseGrid"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="offer">
+        <span class="tag">Acesso completo</span>
+        <h2>Entre agora para a MotionLab</h2>
+        <p style="color:var(--muted);margin-top:8px">Tenha a biblioteca inteira na mão para acelerar seus criativos e entregas.</p>
+        <ul>
+          <li>120 motions completos com vídeo de referência</li>
+          <li>Código-fonte em Remotion (TSX) pronto para copiar</li>
+          <li>Prompt otimizado para Claude Code e ChatGPT</li>
+          <li>Formatos Vertical 9:16, Feed 4:5, Quadrado 1:1 e 16:9</li>
+          <li>Acesso imediato com o e-mail da compra</li>
+        </ul>
+        <a href="https://pay.wiapy.com/gpN4YetYIm1" class="btn-pri" style="padding:16px 32px;font-size:16px">Liberar acesso agora →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Como recebo o acesso após pagar?</summary>
+          <p>Assim que o pagamento é aprovado na Wiapy, basta clicar em "Já sou aluno" e entrar usando o mesmo e-mail utilizado na compra.</p>
+        </details>
+        <details>
+          <summary>Preciso saber programar para usar?</summary>
+          <p>Não. Cada motion já vem com um prompt pronto: você copia, cola no Claude ou ChatGPT junto com os dados do seu cliente e ele gera o projeto ajustado.</p>
+        </details>
+        <details>
+          <summary>Quais formatos de vídeo estão incluídos?</summary>
+          <p>A biblioteca inclui motions em Vertical 9:16 (Reels/TikTok/Shorts), Feed 4:5, Quadrado 1:1 e Horizontal 16:9.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">MotionLab · Todos os direitos reservados</div>
+</footer>
+
+<script>
+const REEL_IDS = ["001","002","003","004","005","009","010","014"];
+const reelTrack = document.getElementById("reelTrack");
+reelTrack.innerHTML = [...REEL_IDS, ...REEL_IDS].map(id => `
+  <div class="reel-card">
+    <video src="videos/${id}.mp4" autoplay muted loop playsinline></video>
+    <span>#${id}</span>
+  </div>
+`).join("");
+
+const SHOWCASE = [
+  { n: "001", titulo: "Creative Radar", nicho: "Criativos de anúncio · 9:16" },
+  { n: "002", titulo: "Zone Play", nicho: "Streaming · 9:16" },
+  { n: "003", titulo: "OmniPrime", nicho: "Tecnologia / CRM · 9:16" },
+  { n: "004", titulo: "Micael Ananias", nicho: "Design & Social Media · 9:16" },
+  { n: "005", titulo: "UNNO", nicho: "Moda · 9:16" },
+  { n: "009", titulo: "Achados Club", nicho: "Perfumes · 9:16" },
+  { n: "010", titulo: "Agenda Cheia", nicho: "Beleza · 9:16" },
+  { n: "014", titulo: "Vista 95", nicho: "Filmagens com drone · 9:16" }
+];
+const grid = document.getElementById("showcaseGrid");
+grid.innerHTML = SHOWCASE.map(m => `
+  <div class="card">
+    <div class="thumb">
+      <img src="capas/${m.n}.jpg" alt="${m.titulo}" loading="lazy">
+      <video src="videos/${m.n}.mp4" muted loop playsinline preload="none"></video>
+    </div>
+    <div class="card-info">
+      <b>${m.titulo}</b>
+      <span>${m.nicho}</span>
+    </div>
+  </div>
+`).join("");
+
+grid.querySelectorAll(".card").forEach(c => {
+  const v = c.querySelector("video");
+  c.addEventListener("mouseenter", () => v.play().catch(() => {}));
+  c.addEventListener("mouseleave", () => { v.pause(); v.currentTime = 0; });
+});
+</script>
+</body>
+</html>
