@@ -98,8 +98,32 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
 @media(max-width:900px){
   .hero-grid,.steps{grid-template-columns:1fr}
   .stats,.grid{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:44px 0 36px}
+  section{padding:44px 0}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px}
+  .nav{height:60px}
+  .brand span{font-size:15px}
+  .nav-r{gap:8px}
+  .nav-r .btn-ghost,.nav-r .btn-pri{padding:8px 12px;font-size:12px}
+  .hero-ctas{flex-direction:column;align-items:stretch}
+  .hero-ctas .btn-pri,.hero-ctas .btn-ghost{width:100%;text-align:center;justify-content:center}
+  .reel-card{width:136px}
+  .stats{gap:10px;margin:16px 0 40px}
+  .stat{padding:14px 10px}
+  .stat b{font-size:22px}
+  .grid{gap:10px}
+  .offer{padding:32px 20px;border-radius:18px}
+  details{padding:14px 16px}
 }
 </style>
+<!-- Meta Pixel MOTIONLAB -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1143487865262054');fbq('track','PageView');fbq('track','ViewContent',{content_name:'MotionLab',value:27.90,currency:'BRL'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1143487865262054&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -264,6 +288,16 @@ grid.querySelectorAll(".card").forEach(c => {
   c.addEventListener("mouseenter", () => v.play().catch(() => {}));
   c.addEventListener("mouseleave", () => { v.pause(); v.currentTime = 0; });
 });
+</script>
+<script>
+// MotionLab: InitiateCheckout no clique do checkout e repasse das UTMs do anúncio para a Wiapy
+(function(){
+  var q = location.search.slice(1);
+  document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function(a){
+    if (q) a.href += (a.href.indexOf("?") > -1 ? "&" : "?") + q;
+    a.addEventListener("click", function(){ try { fbq("track","InitiateCheckout",{content_name:"MotionLab",value:27.90,currency:"BRL"}); } catch(e){} });
+  });
+})();
 </script>
 </body>
 </html>
