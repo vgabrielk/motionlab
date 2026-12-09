@@ -308,7 +308,8 @@
   function renderZip() {
     var hero = document.querySelector(".hero"); if (!hero) return;
     var old = hero.querySelector(".hero-actions"); if (old) old.remove();
-    if (!pack.zip || bloqueado()) return;
+    var ac = window.ML_ACESSO;
+    if (!pack.zip || !ac || !ac.pronto || !ac.tem(packKey)) return;
     var d = document.createElement("div"); d.className = "hero-actions";
     d.innerHTML = '<a class="zip-btn" href="' + esc(pack.zip) + '" download>Baixar pacote completo (.zip)</a>' +
       '<span class="zip-hint">Todas as skills prontas para o Claude Code, com instalador para Windows e Mac.</span>';
