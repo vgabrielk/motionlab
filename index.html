@@ -894,6 +894,9 @@
       .hf, .scroll-cue-arrow, .scroll-cue-mouse i { animation: none }
       .reveal { opacity: 1; transform: none; filter: none; transition: none }
     }
+    html, body { overflow-x: clip; max-width: 100% }
+    main > section { overflow-x: clip }
+    @media (max-width: 900px) { .reveal-l, .reveal-r { transform: translateY(36px) scale(.98) } }
   </style>
   <!-- Meta Pixel MOTIONLAB -->
   <script>
