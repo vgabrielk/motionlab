@@ -1,0 +1,118 @@
+<!doctype html>
+<!--
+  MotionLab · e-mail de acesso (enviado quando a Wiapy aprova o pagamento).
+  Variáveis: {{nome}} {{email}} {{site}} (ex.: https://seudominio.com, sem barra no fim)
+  Blocos por pacote: tudo entre os comentários "pacote:ID" e "/pacote:ID" sai do e-mail
+  se a pessoa não comprou aquele pacote. IDs: videos, motions, pesquisa, design, programacao, criacao.
+  O bloco entre "upsell" e "/upsell" só aparece se faltar algum order-bump.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Seu acesso à MotionLab está liberado</title>
+</head>
+<body style="margin:0;padding:0;background:#06060A;">
+<div style="display:none;max-height:0;overflow:hidden;color:#06060A;">Entre com {{email}} e comece hoje. Tudo o que você comprou já está na biblioteca.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#06060A;">
+<tr><td align="center" style="padding:32px 16px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;font-family:Montserrat,Segoe UI,Helvetica,Arial,sans-serif;color:#F7F5FD;">
+
+    <tr><td style="padding:0 4px 22px;">
+      <img src="{{site}}/marca/icone.png" width="32" height="32" alt="" style="vertical-align:middle;border:0;">
+      <span style="font-weight:800;font-size:17px;letter-spacing:-.02em;vertical-align:middle;margin-left:8px;color:#F7F5FD;">MotionLab</span>
+    </td></tr>
+
+    <tr><td style="background:#100F18;border:1px solid #2A2633;border-radius:20px;padding:34px 30px;">
+      <div style="font-family:'JetBrains Mono',Consolas,monospace;font-size:12px;font-weight:700;color:#2FD47A;letter-spacing:.04em;">✓ PAGAMENTO APROVADO</div>
+      <h1 style="margin:10px 0 12px;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:#F7F5FD;">{{nome}}, seu acesso está liberado</h1>
+      <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#A29DBB;">Entre na biblioteca com o e-mail da compra. Não precisa de senha.</p>
+
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#08070D;border:1px solid #2A2633;border-radius:12px;margin-bottom:24px;">
+        <tr><td style="padding:14px 16px;">
+          <div style="font-family:'JetBrains Mono',Consolas,monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#FFD9C7;">Seu e-mail de acesso</div>
+          <div style="font-size:16px;font-weight:700;color:#F7F5FD;margin-top:4px;">{{email}}</div>
+        </td></tr>
+      </table>
+
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center" style="border-radius:10px;background:#C93B19;">
+        <a href="{{site}}/biblioteca.html?email={{email}}" style="display:block;padding:16px 24px;font-size:14px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#ffffff;text-decoration:none;">Entrar na biblioteca →</a>
+      </td></tr></table>
+
+      <div style="height:30px;"></div>
+      <div style="font-family:'JetBrains Mono',Consolas,monospace;font-size:12px;font-weight:700;color:#FFD9C7;letter-spacing:.04em;margin-bottom:12px;">// O QUE ESTÁ NO SEU ACESSO //</div>
+
+      <!-- pacote:videos -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #2A2633;border-radius:12px;margin-bottom:10px;"><tr>
+        <td style="padding:14px 16px;">
+          <a href="{{site}}/biblioteca.html" style="font-size:15px;font-weight:700;color:#F7F5FD;text-decoration:none;">128 Estilos de Vídeo para Canal Dark</a>
+          <div style="font-size:13px;line-height:1.5;color:#A29DBB;margin-top:3px;">Escolha o estilo, copie o prompt e cole no Claude ou ChatGPT junto com o seu roteiro.</div>
+        </td></tr></table>
+      <!-- /pacote:videos -->
+
+      <!-- pacote:motions -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #2A2633;border-radius:12px;margin-bottom:10px;"><tr>
+        <td style="padding:14px 16px;">
+          <a href="{{site}}/bump-motions.html" style="font-size:15px;font-weight:700;color:#F7F5FD;text-decoration:none;">120 Motions Prontos em Remotion</a>
+          <div style="font-size:13px;line-height:1.5;color:#A29DBB;margin-top:3px;">Vídeo de referência + código-fonte + prompt. Use “Copiar prompt + código” e cole no Claude Code.</div>
+        </td></tr></table>
+      <!-- /pacote:motions -->
+
+      <!-- pacote:pesquisa -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #2A2633;border-radius:12px;margin-bottom:10px;"><tr>
+        <td style="padding:14px 16px;">
+          <a href="{{site}}/bump-pesquisa.html" style="font-size:15px;font-weight:700;color:#F7F5FD;text-decoration:none;">4 Skills de Pesquisa &amp; Mineração de Nichos</a>
+          <div style="font-size:13px;line-height:1.5;color:#A29DBB;margin-top:3px;">Temas virais dos últimos 30 dias e nichos de canal dark. Baixe o .zip na página e rode o instalador.</div>
+        </td></tr></table>
+      <!-- /pacote:pesquisa -->
+
+      <!-- pacote:design -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #2A2633;border-radius:12px;margin-bottom:10px;"><tr>
+        <td style="padding:14px 16px;">
+          <a href="{{site}}/bump-design.html" style="font-size:15px;font-weight:700;color:#F7F5FD;text-decoration:none;">26 Elementos de Design Animados</a>
+          <div style="font-size:13px;line-height:1.5;color:#A29DBB;margin-top:3px;">Botões, menus, alertas e tabelas com demonstração ao vivo e prompt completo.</div>
+        </td></tr></table>
+      <!-- /pacote:design -->
+
+      <!-- pacote:programacao -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #2A2633;border-radius:12px;margin-bottom:10px;"><tr>
+        <td style="padding:14px 16px;">
+          <a href="{{site}}/bump-programacao.html" style="font-size:15px;font-weight:700;color:#F7F5FD;text-decoration:none;">6 Skills de Programação &amp; Automação</a>
+          <div style="font-size:13px;line-height:1.5;color:#A29DBB;margin-top:3px;">Memória de IA, criação de skills e auditoria para o Claude Code.</div>
+        </td></tr></table>
+      <!-- /pacote:programacao -->
+
+      <!-- pacote:criacao -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #2A2633;border-radius:12px;margin-bottom:10px;"><tr>
+        <td style="padding:14px 16px;">
+          <a href="{{site}}/bump-criacao.html" style="font-size:15px;font-weight:700;color:#F7F5FD;text-decoration:none;">4 Skills de Criação &amp; Renderização</a>
+          <div style="font-size:13px;line-height:1.5;color:#A29DBB;margin-top:3px;">Humanizer, HyperFrames, Impeccable e Remotion prontos para instalar.</div>
+        </td></tr></table>
+      <!-- /pacote:criacao -->
+
+      <div style="height:22px;"></div>
+      <div style="font-family:'JetBrains Mono',Consolas,monospace;font-size:12px;font-weight:700;color:#FFD9C7;letter-spacing:.04em;margin-bottom:10px;">// COMECE EM 3 PASSOS //</div>
+      <p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#A29DBB;"><b style="color:#FF613B;">01</b>&nbsp; Escolha um estilo que combine com o seu nicho.</p>
+      <p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#A29DBB;"><b style="color:#FF613B;">02</b>&nbsp; Clique em “Copiar” e cole no Claude com o seu roteiro.</p>
+      <p style="margin:0;font-size:14px;line-height:1.6;color:#A29DBB;"><b style="color:#FF613B;">03</b>&nbsp; Publique todo dia no mesmo estilo para o algoritmo reconhecer o canal.</p>
+
+      <!-- upsell -->
+      <div style="height:26px;"></div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px dashed #7A3A2A;border-radius:12px;background:#1A1012;"><tr>
+        <td style="padding:16px;">
+          <div style="font-size:14px;font-weight:700;color:#F7F5FD;">Quer os extras que ficaram de fora?</div>
+          <div style="font-size:13px;line-height:1.5;color:#A29DBB;margin-top:4px;">Os pacotes que você não levou aparecem com cadeado na biblioteca, com o mesmo preço do checkout. Compre com este e-mail e eles abrem sozinhos.</div>
+        </td></tr></table>
+      <!-- /upsell -->
+    </td></tr>
+
+    <tr><td style="padding:22px 8px 0;font-size:12px;line-height:1.6;color:#6E6985;text-align:center;">
+      Não consegue entrar? Responda este e-mail ou <a href="https://wa.me/5581996485413" style="color:#FFD9C7;">fale com o suporte no WhatsApp</a>.<br>
+      Você recebeu esta mensagem porque comprou a MotionLab com {{email}}.
+    </td></tr>
+  </table>
+</td></tr>
+</table>
+</body>
+</html>

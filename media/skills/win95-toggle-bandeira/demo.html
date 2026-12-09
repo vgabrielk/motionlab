@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Win95 · Bandeira em relevo</title>
+  <style>
+* {
+  box-sizing: border-box;
+}
+:root {
+  --raised: inset 1px 1px #fff, inset -1px -1px #000, inset 2px 2px #dfdfdf, inset -2px -2px #808080;
+  --pressed: inset 1px 1px #000, inset -1px -1px #fff, inset 2px 2px #808080, inset -2px -2px #dfdfdf;
+  --sunken: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #000, inset -2px -2px #dfdfdf;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  background: #e6e7e5;
+  color: #000;
+  font:
+    13px / 1.4 Tahoma,
+    Verdana,
+    sans-serif;
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+}
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 1px dotted #444;
+  outline-offset: 7px;
+}
+svg {
+  display: inline-block;
+  fill: currentColor;
+}
+.svg-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.red {
+  fill: #f24a26;
+}
+.green {
+  fill: #75c82e;
+}
+.blue {
+  fill: #2691d5;
+}
+.yellow {
+  fill: #ffd538;
+}
+
+body {overflow: hidden;}
+.specimen {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) scale(var(--preview-scale, 1));
+  display: grid;
+  place-items: center;
+}
+.ribbon-flag {padding: 0;}
+.ribbon-flag canvas {display: block;image-rendering: pixelated;}
+.ribbon-flag {
+  background: #c5c7c2;
+  box-shadow:
+    var(--raised),
+    2px 3px #a0a39c;
+  border: 7px solid #c5c7c2;
+  width: 220px;
+  height: 168px;
+  transition:
+    background 150ms,
+    transform 150ms;
+}
+.ribbon-flag canvas {
+  width: 206px;
+  height: 154px;
+  background: #daddd6;
+  box-shadow: var(--sunken);
+}
+.ribbon-flag:hover {
+  background: #d3d6ce;
+}
+.ribbon-flag:active {
+  transform: translate(1px, 2px);
+  box-shadow: var(--pressed);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: a preferência de acessibilidade prevalece em todos os estados. */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: a preferência de acessibilidade prevalece em todos os estados. */
+    transition: none !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+<section class="specimen banner-specimen" aria-label="Bandeira">
+      <button type="button" id="ribbon-flag" class="ribbon-flag" aria-label="Agitar bandeira"><canvas width="240" height="180" aria-hidden="true"></canvas></button>
+    </section>
+<script>
+function stepBanner(energy, active, elapsed, reduced) {
+  if (reduced) return 0
+  const target = Number(active)
+  const result = target + (energy - target) * Math.exp(-Math.max(0, elapsed) / 280)
+  return result < 0.005 ? 0 : result
+}
+
+
+const bands = [
+  ['#ff9a5a', '#ef4a27', '#a73122'],
+  ['#bbf375', '#7bbb30', '#367526'],
+  ['#76d2fa', '#298fc2', '#24568a'],
+  ['#fff49a', '#f8cd31', '#bd861b'],
+]
+
+function connectBanner(reduced) {
+  const button = document.querySelector('#ribbon-flag')
+  const pen = button.querySelector('canvas').getContext('2d')
+  const state = { energy: 0, active: false, phase: 0, last: undefined, frame: 0 }
+  const tick = createBannerTick(pen, state, reduced)
+  const wake = () => {
+    if (!state.frame) state.frame = requestAnimationFrame(tick)
+  }
+  connectBannerInputs(button, state, wake)
+  reduced.addEventListener('change', wake)
+  paintBanner(pen, 0, 0)
+}
+
+function connectBannerInputs(button, state, wake) {
+  const setActive = (active) => {
+    state.active = active
+    wake()
+  }
+  button.addEventListener('pointerenter', () => setActive(true))
+  button.addEventListener('pointerleave', () => setActive(false))
+  button.addEventListener('focus', () => setActive(true))
+  button.addEventListener('blur', () => setActive(false))
+  button.addEventListener('click', () => {
+    state.energy = 1.8
+    wake()
+  })
+}
+
+function createBannerTick(pen, state, reduced) {
+  const tick = (time) => {
+    const elapsed = state.last === undefined ? 16 : Math.min(50, time - state.last)
+    state.energy = stepBanner(state.energy, state.active, elapsed, reduced.matches)
+    state.phase += elapsed * 0.005 * state.energy
+    state.last = time
+    paintBanner(pen, state.phase, state.energy)
+    if (state.energy > 0) state.frame = requestAnimationFrame(tick)
+    else {
+      state.frame = 0
+      state.last = undefined
+    }
+  }
+  return tick
+}
+
+function paintBanner(pen, phase, energy) {
+  pen.clearRect(0, 0, 240, 180)
+  const amplitude = 7 + energy * 5
+  paintTrail(pen, phase, amplitude)
+  for (let x = 0; x < 112; x += 2) paintClothStrip(pen, x, phase, amplitude)
+}
+
+function paintClothStrip(pen, x, phase, amplitude) {
+  const u = x / 112
+  const top = 37 + Math.sin(u * 6 - phase) * amplitude + u * 5
+  const length = 80 + Math.cos(u * 6 - phase) * 4
+  const shine = Math.cos(u * 6 - phase - 0.4)
+  for (let y = 0; y < length; y += 2) {
+    const border = y < 4 || y > length - 5 || x < 4 || x > 106
+    const cross = Math.abs(x - 54) < 3 || Math.abs(y - length * 0.5) < 3
+    const color = border || cross ? '#171d22' : clothColor(x, y, length, shine)
+    pen.fillStyle = color
+    pen.fillRect(Math.round((83 + x - y * 0.22) / 2) * 2, Math.round((top + y) / 2) * 2, 2, 2)
+  }
+}
+
+function clothColor(x, y, length, shine) {
+  const colors = bands[(x > 54 ? 1 : 0) + (y > length * 0.5 ? 2 : 0)]
+  const edge = Math.abs(shine - 0.35) < 0.2 && (x + y) % 4 === 0
+  return colors[edge ? 1 : shine > 0.35 ? 0 : shine < -0.4 ? 2 : 1]
+}
+
+function paintTrail(pen, phase, amplitude) {
+  for (let column = 0; column < 4; column++) {
+    const size = 3 + column
+    for (let row = 0; row < 5; row++) {
+      const wave = Math.sin(column * 0.7 - phase) * amplitude * 0.5
+      pen.fillStyle = column === 3 ? '#1c2426' : '#566260'
+      pen.fillRect(Math.round(30 + column * 11 - row * 3), Math.round(37 + row * 17 + wave), size, size)
+    }
+  }
+}
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+connectBanner(reduced)
+
+function fitPreview() {
+  const scale = Math.min(1.8, innerWidth * 0.91 / 228, innerHeight * 0.87 / 178)
+  document.documentElement.style.setProperty('--preview-scale', scale)
+}
+window.addEventListener('resize', fitPreview)
+fitPreview()
+
+</script>
+</body>
+</html>

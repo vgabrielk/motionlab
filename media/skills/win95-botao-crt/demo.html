@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Win95 · Botão CRT</title>
+  <style>
+* {
+  box-sizing: border-box;
+}
+:root {
+  --raised: inset 1px 1px #fff, inset -1px -1px #000, inset 2px 2px #dfdfdf, inset -2px -2px #808080;
+  --pressed: inset 1px 1px #000, inset -1px -1px #fff, inset 2px 2px #808080, inset -2px -2px #dfdfdf;
+  --sunken: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #000, inset -2px -2px #dfdfdf;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  background: #e6e7e5;
+  color: #000;
+  font:
+    13px / 1.4 Tahoma,
+    Verdana,
+    sans-serif;
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+}
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 1px dotted #444;
+  outline-offset: 7px;
+}
+svg {
+  display: inline-block;
+  fill: currentColor;
+}
+.svg-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.red {
+  fill: #f24a26;
+}
+.green {
+  fill: #75c82e;
+}
+.blue {
+  fill: #2691d5;
+}
+.yellow {
+  fill: #ffd538;
+}
+
+body {overflow: hidden;}
+.specimen {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) scale(var(--preview-scale, 1));
+  display: grid;
+  place-items: center;
+}
+.crt-button {
+  width: 328px;
+  max-width: 100%;
+  padding: 12px 14px 0;
+  background: #cac8bc;
+  border: 1px solid #393a35;
+  box-shadow:
+    inset 2px 2px #fffef3,
+    inset -2px -2px #77796e,
+    inset 4px 4px #e7e5d8,
+    inset -4px -4px #aaa99f,
+    3px 5px #808076,
+    4px 6px #53564f;
+  transform: translateY(-2px);
+  transition:
+    transform 90ms,
+    box-shadow 90ms;
+  position: relative;
+}
+.crt-button:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 2px 2px #e7e5d8,
+    inset -2px -2px #77796e,
+    1px 2px #53564f;
+}
+.crt-button:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: 7px;
+}
+.crt-bezel {
+  display: block;
+  background: #464b47;
+  padding: 6px;
+  box-shadow:
+    inset 2px 2px #6e7267,
+    inset -2px -2px #eee9d8,
+    inset 4px 4px #171e1a;
+}
+.crt-glass {
+  position: relative;
+  display: block;
+  height: 87px;
+  background: #101c19;
+  overflow: hidden;
+  box-shadow:
+    inset 0 4px 4px #000,
+    inset 0 -1px #6b7c73;
+  border-radius: 15px / 7px;
+}
+.crt-phosphor {
+  position: absolute;
+  inset: 0;
+  background: #164f96;
+  transform: scale(var(--beam-x, 0.015), var(--beam-y, 0.018));
+  opacity: var(--screen-opacity, 0);
+  box-shadow: 0 0 14px #acdfff;
+}
+.crt-phosphor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--flash, 0);
+  background: #d5edff;
+  box-shadow: 0 0 16px #d5edff;
+}
+.crt-picture {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  opacity: var(--picture-opacity, 0);
+  transform: scaleY(calc(0.96 + var(--picture-opacity, 0) * 0.04));
+}
+.crt-picture svg {
+  width: 56px;
+  height: 49px;
+  color: #020b1a;
+  filter: drop-shadow(1px 1px 0 #99c2e1);
+}
+.crt-reflection {
+  position: absolute;
+  inset: 0;
+  border-top: 1px solid #c4dacc25;
+  background: linear-gradient(163deg, #ffffff08 0 25%, transparent 26% 100%);
+  pointer-events: none;
+}
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, #0000000a 2px 3px);
+  pointer-events: none;
+}
+.crt-chin {
+  height: 29px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 3px;
+}
+.vents {
+  width: 52px;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #62685e 0 2px, #e4e3d6 2px 4px);
+}
+.power-led {
+  margin-left: auto;
+  width: 6px;
+  height: 4px;
+  background: #536b32;
+  border-top: 1px solid #3c5024;
+}
+.crt-button[data-awake="true"] .power-led {
+  background: #97ef32;
+  box-shadow: 0 0 5px #9ddd3b;
+}
+.power-glyph {
+  font-size: 13px;
+  color: #575c50;
+}
+.crt-button[data-engaged="true"] {
+  background: #deddd2;
+}
+.crt-button:active {
+  filter: brightness(1.1);
+}
+.crt-click-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #fff;
+  opacity: var(--press-light, 0);
+  transition: opacity 140ms;
+}
+.crt-picture .crt-action {
+  width: 27px;
+  height: 27px;
+  color: #e5f2fb;
+  filter: none;
+}
+svg.power-glyph {
+  width: 12px;
+  height: 12px;
+}
+.crt-standby {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 10px monospace;
+  letter-spacing: 1px;
+  color: #486057;
+  animation: standby-breathe 3.8s ease-in-out infinite;
+}
+.crt-standby span {
+  font-size: 8px;
+}
+.crt-button[data-awake="true"] .crt-standby {
+  visibility: hidden;
+}
+@keyframes standby-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+.crt-desktop {
+  position: absolute;
+  inset: 0;
+  background: #008080;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 240ms,
+    transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  text-align: left;
+  pointer-events: none;
+}
+.crt-button[data-screen="desktop"] .crt-desktop {
+  opacity: 1;
+  transform: scale(1);
+}
+.crt-button[data-screen="desktop"] .crt-picture {
+  opacity: 0;
+}
+.mini-icons {
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  display: grid;
+  gap: 1px;
+  color: #e7e8d9;
+  font-size: 14px;
+  line-height: 17px;
+  text-shadow: 1px 1px #003f3f;
+}
+.mini-window {
+  display: block;
+  position: absolute;
+  top: 9px;
+  right: 32px;
+  width: 164px;
+  height: 59px;
+  padding: 3px;
+  background: #c0c0c0;
+  box-shadow: var(--raised);
+}
+.mini-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 11px;
+  padding: 0 3px;
+  background: #000080;
+  color: white;
+  font:
+    bold 6px Tahoma,
+    sans-serif;
+}
+.mini-title i {
+  display: grid;
+  place-items: center;
+  background: #c0c0c0;
+  color: #000;
+  width: 9px;
+  height: 8px;
+  font-style: normal;
+}
+.mini-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 13px;
+  font:
+    bold 9px Tahoma,
+    sans-serif;
+}
+.mini-content svg {
+  width: 25px;
+  height: 24px;
+}
+.mini-content small {
+  display: block;
+  font-size: 6px;
+  font-weight: normal;
+  margin-top: 2px;
+}
+.mini-taskbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  inset: auto 0 0;
+  height: 13px;
+  background: #c0c0c0;
+  border-top: 1px solid white;
+  padding: 1px 6px;
+}
+.mini-taskbar > span {
+  display: flex;
+  align-items: center;
+  height: 10px;
+  padding: 0 4px;
+  box-shadow: var(--raised);
+  font:
+    bold 6px Tahoma,
+    sans-serif;
+}
+.mini-taskbar svg {
+  width: 10px;
+  height: 9px;
+  margin-right: 2px;
+}
+.mini-taskbar i {
+  font:
+    8px Tahoma,
+    sans-serif;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: a preferência de acessibilidade prevalece em todos os estados. */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: a preferência de acessibilidade prevalece em todos os estados. */
+    transition: none !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="flag-mark" viewBox="0 0 48 42">
+      <path fill="currentColor" d="M15 4h15v3h14v30H29v-3H15zM8 4h5v5H8zM3 3h3v4H3zM8 12h5v5H8zM1 11h5v4H1zM8 20h5v5H8zM3 19h3v4H3zM8 28h5v5H8zM1 27h5v4H1z"/>
+      <path class="pane red" d="M18 7h10v11H18z"/><path class="pane green" d="M31 10h10v11H31z"/>
+      <path class="pane blue" d="M18 21h10v10H18z"/><path class="pane yellow" d="M31 24h10v10H31z"/>
+    </symbol>
+<symbol id="power-mark" viewBox="0 0 24 24"><path d="M10 1h4v11h-4zM5 5h3v3H5v10h3v3h8v-3h3V8h-3V5h4v3h3v10h-3v5H4v-5H1V8h4z"/></symbol>
+</svg>
+<section class="specimen crt-specimen" aria-label="Botão CRT">
+      <button type="button" class="crt-button" id="power-button" aria-label="Iniciar">
+        <span class="crt-bezel"><span class="crt-glass"><span class="crt-standby" aria-hidden="true">Windows 95<span>•</span></span><span class="crt-phosphor"></span><span class="crt-picture"><svg aria-hidden="true"><use href="#flag-mark"/></svg><svg class="crt-action" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h3v2h3v2h3v2h3v6h-3v2h-3v2h-3v2H7z"/></svg></span><span class="crt-desktop" aria-hidden="true"><span class="mini-icons"><span>▣</span><span>▤</span><span>▧</span></span><span class="mini-window"><span class="mini-title">Meu computador <i>×</i></span><span class="mini-content"><svg aria-hidden="true"><use href="#flag-mark"/></svg><span>Windows 95<small>Bem-vindo.</small></span></span></span><span class="mini-taskbar"><span><svg aria-hidden="true"><use href="#flag-mark"/></svg> Iniciar</span><i>▤</i></span></span><span class="crt-reflection"></span><span class="crt-scanlines"></span><span class="crt-click-light"></span></span></span>
+        <span class="crt-chin" aria-hidden="true"><span class="vents"></span><span class="power-led"></span><svg class="power-glyph" aria-hidden="true"><use href="#power-mark"/></svg></span>
+      </button>
+    </section>
+<script>
+const clamp = (value, minimum = 0, maximum = 1) => Math.max(minimum, Math.min(maximum, value))
+const smooth = (value) => {
+  const t = clamp(value)
+  return t * t * (3 - 2 * t)
+}
+const POWER_ON_MS = 880
+const POWER_OFF_MS = 460
+
+function advancePower(progress, active, elapsed, reduced) {
+  if (reduced) return Number(active)
+  const duration = active ? POWER_ON_MS : POWER_OFF_MS
+  return clamp(progress + ((active ? 1 : -1) * Math.max(0, elapsed)) / duration)
+}
+
+function crtFrame(progress) {
+  const t = clamp(progress)
+  return {
+    opacity: clamp(t / 0.06),
+    width: 0.015 + 0.985 * smooth((t - 0.12) / 0.3),
+    height: 0.018 + 0.982 * smooth((t - 0.42) / 0.3),
+    content: smooth((t - 0.62) / 0.32),
+    flash: smooth(t / 0.12) * (1 - smooth((t - 0.52) / 0.4)),
+  }
+}
+
+
+function connectPower(reduced) {
+  const button = document.querySelector('#power-button')
+  const state = { progress: 0, hovered: false, focused: false, started: false, frame: 0, last: undefined }
+  const tick = createPowerTick(button, state, reduced)
+  const wake = () => {
+    if (!state.frame) state.frame = requestAnimationFrame(tick)
+  }
+  const update = (patch) => {
+    Object.assign(state, patch)
+    wake()
+  }
+  connectPowerInputs(button, update)
+  reduced.addEventListener('change', wake)
+}
+
+function connectPowerInputs(button, update) {
+  button.addEventListener('pointerenter', () => update({ hovered: true }))
+  button.addEventListener('pointerleave', () => update({ hovered: false }))
+  button.addEventListener('focus', () => update({ focused: button.matches(':focus-visible') }))
+  button.addEventListener('blur', () => update({ focused: false, started: false }))
+  button.addEventListener('click', () => {
+    button.focus({ preventScroll: true })
+    update({ started: true })
+  })
+}
+
+function createPowerTick(button, state, reduced) {
+  const tick = (time) => {
+    const active = state.hovered || state.focused || state.started
+    const elapsed = state.last === undefined ? 16 : time - state.last
+    state.progress = advancePower(state.progress, active, elapsed, reduced.matches)
+    state.last = time
+    renderPower(button, state.progress)
+    renderScreenState(button, state.started, active)
+    if (state.progress !== Number(active)) state.frame = requestAnimationFrame(tick)
+    else {
+      state.frame = 0
+      state.last = undefined
+    }
+  }
+  return tick
+}
+
+function renderPower(button, progress) {
+  const frame = crtFrame(progress)
+  const values = {
+    'beam-x': frame.width,
+    'beam-y': frame.height,
+    'screen-opacity': frame.opacity,
+    'picture-opacity': frame.content,
+    flash: frame.flash,
+  }
+  for (const [property, value] of Object.entries(values)) button.style.setProperty(`--${property}`, value)
+  button.dataset.awake = String(progress > 0.1)
+}
+
+function renderScreenState(button, started, active) {
+  button.style.setProperty('--press-light', started ? 0.14 : 0)
+  button.dataset.engaged = String(started)
+  button.dataset.screen = started ? 'desktop' : active ? 'welcome' : 'off'
+}
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+connectPower(reduced)
+
+function fitPreview() {
+  const scale = Math.min(1.8, innerWidth * 0.91 / 337, innerHeight * 0.87 / 200)
+  document.documentElement.style.setProperty('--preview-scale', scale)
+}
+window.addEventListener('resize', fitPreview)
+fitPreview()
+
+</script>
+</body>
+</html>

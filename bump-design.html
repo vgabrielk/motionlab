@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MotionLab · Order-Bump: 26 Elementos de Design Animados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="marca/favicon.png">
+<link rel="stylesheet" href="library.css">
+</head>
+<body data-pack="design">
+<header>
+  <div class="wrap nav">
+    <a href="biblioteca.html" class="brand"><img src="marca/icone.png" alt="MotionLab"><span>MotionLab</span></a>
+    <nav class="pack-nav" aria-label="Entregáveis"></nav>
+    <div class="nav-r"><span class="badge">Order-Bump · Design</span><div id="mlWho"></div></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>26 Elementos de Design Animados</h1>
+    <p>Botões, menus, alertas, odômetros e tabelas interativas com prompt completo e demonstração ao vivo para usar nos seus vídeos e páginas.</p>
+  </section>
+
+  <div class="toolbar">
+    <input id="search" class="search" type="search" placeholder="Buscar elemento (ex: Win95, Botão, Radar, Cronômetro)...">
+    <span class="count-lbl" id="countLbl"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+
+<dialog id="detailModal">
+  <div class="m-head">
+    <h2 id="mTitle"></h2>
+    <button class="m-close" id="mClose" type="button">Fechar ✕</button>
+  </div>
+  <div class="m-body">
+    <div class="m-media" id="mMedia"></div>
+    <div class="m-block"><h3>O que faz</h3><p id="mWhat"></p></div>
+    <div class="m-block"><h3>Como usar</h3><p id="mHow"></p></div>
+    <div class="m-block"><h3>Prompt completo</h3><pre class="m-code" id="mCode"></pre></div>
+    <div class="m-foot">
+      <button class="btn btn-copy" id="mCopy" type="button">Copiar prompt</button>
+      <a class="btn btn-sec" id="mExternal" target="_blank" rel="noopener">Abrir demo interativa ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="ofertas.js"></script>
+<script src="catalog-data.js"></script>
+<script src="acesso.js"></script>
+<script src="library-ui.js"></script>
+</body>
+</html>
