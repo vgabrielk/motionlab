@@ -136,3 +136,12 @@ body.gated{overflow:hidden}
 .pack-link{padding:7px 9px;white-space:nowrap}
 @media(max-width:1380px){header .badge{display:none}}
 @media(max-width:1180px){#mlWho span{display:none}}
+
+/* cadeado dos order-bumps não comprados */
+.pack-link.locked{color:rgba(162,157,187,.75);display:inline-flex;align-items:center;gap:5px}
+.pack-link.locked .lk{color:var(--accent);flex:none}
+.pack-link.locked:hover{color:var(--ink)}
+.pack-link.locked.active{color:var(--ink)}
+.lock-badge{display:inline-flex;align-items:center;gap:5px}
+.lock-badge .lk{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

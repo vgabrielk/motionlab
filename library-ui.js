@@ -20,6 +20,8 @@
     });
   }
 
+  var LOCK_SVG = '<svg class="lk" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>';
+
   // ---------- navegação entre pacotes (com cadeado nos que a pessoa não comprou) ----------
   function renderNav() {
     var nav = document.querySelector(".pack-nav");
@@ -28,7 +30,7 @@
     nav.innerHTML = OF.pacotes.map(function (p) {
       var lock = ac && ac.pronto && !ac.tem(p.id);
       return '<a href="' + p.pagina + '" class="pack-link' + (p.id === packKey ? " active" : "") + (lock ? " locked" : "") + '">' +
-        (lock ? '<span class="lk" aria-label="Bloqueado">🔒</span>' : "") + esc(p.rotulo) + " (" + p.qtd + ")</a>";
+        (lock ? LOCK_SVG : "") + esc(p.rotulo) + " (" + p.qtd + ")" + (lock ? '<span class="sr">, bloqueado</span>' : "") + "</a>";
     }).join("");
   }
 
@@ -255,7 +257,7 @@
         (item.coverUrl ? '<img src="' + esc(item.coverUrl) + '" alt="' + esc(item.title) + '" loading="lazy">' : "") +
         (videoSrc && !lock ? '<video data-src="' + esc(videoSrc) + '" muted loop playsinline preload="none"></video>' : "") +
         (tag ? '<span class="lvl">' + esc(tag) + "</span>" : "") +
-        (lock ? '<span class="lock-badge">🔒 Bloqueado</span>' : "") +
+        (lock ? '<span class="lock-badge">' + LOCK_SVG + "Bloqueado</span>" : "") +
         "</div>";
 
       var modeLabel = isMotions ? (item.codeUrl ? "Código" : "Referência") : item.mode === "full_text" ? "Prompt" : item.installCommand ? "Comando" : "Skill";
