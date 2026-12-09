@@ -1090,12 +1090,8 @@
             <b id="precoPor">R$ 14,90</b>
             <span>pagamento único · acesso vitalício</span>
           </div>
-          <div class="bumps" id="orderBumps">
-            <div class="bumps-title">+ Turbine no checkout com 1 clique (opcional)</div>
-          </div>
           <a href="https://pay.wiapy.com/gpN4YetYIm1" id="checkoutBtn" class="btn-pri"
             style="padding:16px 32px;font-size:15px">Quero monetizar em 7 dias →</a>
-          <p class="hero-note">Os extras acima aparecem como order-bump na página de pagamento.</p>
         </div>
       </div>
     </section>
@@ -1114,15 +1110,6 @@
       var principal = OF.pacotes.filter(function (p) { return p.principal; })[0];
       document.getElementById("precoPor").textContent = OF.brl(principal.preco);
       document.getElementById("precoDe").textContent = "De " + OF.brl(principal.de);
-      var box = document.getElementById("orderBumps");
-      OF.pacotes.filter(function (p) { return !p.principal; }).forEach(function (p, i) {
-        var d = document.createElement("div");
-        d.className = "bump" + (i === 0 ? " star" : "");
-        d.innerHTML = '<span class="bump-ic">+</span><div class="bump-info"><div class="bump-head"><span>' + p.titulo +
-          (i === 0 ? ' <em class="bump-hot">mais escolhido</em>' : "") + '</span><span class="bump-price"><s>' + OF.brl(p.de) + "</s> " + OF.brl(p.preco) +
-          '</span></div><div class="bump-desc">' + p.resumo + "</div></div>";
-        box.appendChild(d);
-      });
       if (OF.checkout) document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function (a) { a.href = OF.checkout; });
       window.ML_VALOR = principal.preco;
     })();
