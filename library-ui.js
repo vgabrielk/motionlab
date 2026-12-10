@@ -120,7 +120,7 @@
   }
 
   function textoParaCopiar(item) {
-    if (isMotions) return carregarCodigo(item).then(function (arqs) { return motionPrompt(item, arqs); });
+    if (isMotions) return carregarCodigo(item).then(function (arqs) { return arqs && arqs.prompt ? arqs.prompt : motionPrompt(item, arqs); });
     if (item.prompt) return Promise.resolve(item.prompt);
     if (item.installCommand) return Promise.resolve("Instale e use esta skill:\n" + item.installCommand + (item.sourceUrl ? "\nReferência: " + item.sourceUrl : ""));
     return Promise.resolve(item.description || item.title);
@@ -163,7 +163,7 @@
     if (isMotions) {
       mCode.textContent = item.codeUrl ? "Carregando código…" : motionPrompt(item, null);
       if (item.codeUrl) carregarCodigo(item).then(function (arqs) {
-        mCode.textContent = arqs.map(function (f) { return "// ===== " + f.nome + " =====\n" + f.codigo; }).join("\n\n");
+        mCode.textContent = arqs && arqs.prompt ? arqs.prompt : arqs.map(function (f) { return "// ===== " + f.nome + " =====\n" + f.codigo; }).join("\n\n");
       }).catch(function (e) { mCode.textContent = e.message; });
     } else {
       textoParaCopiar(item).then(function (t) { mCode.textContent = t; });
